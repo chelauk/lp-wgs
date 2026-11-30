@@ -1,0 +1,8 @@
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - bioconda::bioconductor-ace=1.28.0
+  - conda-forge::r-dplyr=1.1.4
+  - conda-forge::r-tidyverse=2.0.0

@@ -10,7 +10,6 @@ if (length(args) == 1 && args[1] %in% c("--version", "-V")) {
 
 library("dplyr")
 library("ACE")
-library("QDNAseq.hg38")
 library("tidyverse")
 options(scipen = 999) # prevent scientific notation
 
