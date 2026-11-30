@@ -1,5 +1,11 @@
 repository_type: pipeline  
 nf_core_version: "4.1.0"  
+template:
+  org: chelauk
+  name: lp-wgs
+  description: "An open-source shallow whole genome sequence analysis"
+  author: "Chela James George Cresswell"
+  version: "1.0.0"
 lint:  
   files_exist:  
   - CODE_OF_CONDUCT.md  

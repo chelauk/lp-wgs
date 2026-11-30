@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://raw.githubusercontent.com/chelauk/lp-wgs/main/nextflow_schema.json",
-    "title": "fht/lp-wgs pipeline parameters",
+    "title": "chelauk/lp-wgs pipeline parameters",
     "description": "An open-source shallow whole genome sequence analysis pipeline",
     "type": "object",
     "$defs": {
