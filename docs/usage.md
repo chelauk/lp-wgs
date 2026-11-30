@@ -34,7 +34,13 @@ Use Docker locally by replacing the profile:
 -profile docker
 ```
 
-Use a cluster profile or local config file with `-c` when your institution requires scheduler-specific settings:
+For local Docker runs, add `-c local.config` and set per-task resource limits that fit the CPUs and memory available to Docker and Nextflow. The synthetic chr21 test has been verified with this cap:
+
+```groovy
+process.resourceLimits = [cpus: 4, memory: 8.GB]
+```
+
+Whole-genome inputs and larger cohorts may need higher limits. Use a cluster profile or pass scheduler-specific settings in a config file when running on HPC:
 
 ```bash
 nextflow run /path/to/lp_wgs \

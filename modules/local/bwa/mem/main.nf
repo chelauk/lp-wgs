@@ -36,15 +36,19 @@ process BWA_MEM {
                     "bam"
     def reference = fasta && extension=="cram"  ? "--reference ${fasta}" : ""
     if (!fasta && extension=="cram") error "Fasta reference is required for CRAM output"
+    // Reserve a main thread for samtools in addition to its worker threads.
+    def samtools_cpus = Math.max(1, task.cpus.intdiv(4))
+    def bwa_cpus = Math.max(1, task.cpus - samtools_cpus)
+    def align = "bwa mem $args -t $bwa_cpus \$INDEX $reads"
+    def convert = "samtools $samtools_command $args2 $reference --threads ${samtools_cpus - 1} -o ${prefix}.${extension}"
+    // With one CPU, run the commands in sequence.
+    def commands = task.cpus == 1
+        ? "$align > alignment.tmp.sam\n$convert alignment.tmp.sam\nrm alignment.tmp.sam"
+        : "$align | $convert -"
     """
     INDEX=`find -L ./ -name "*.amb" | sed 's/\\.amb\$//'`
 
-    bwa mem \\
-        $args \\
-        -t $task.cpus \\
-        \$INDEX \\
-        $reads \\
-        | samtools $samtools_command $args2 ${reference} --threads $task.cpus -o ${prefix}.${extension} -
+    $commands
     """
 
     stub:

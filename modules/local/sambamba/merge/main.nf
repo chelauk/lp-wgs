@@ -19,17 +19,20 @@ process SAMBAMBA_MERGE {
       emit: versions_sambamba
 
     script:
+    def merge_cpus = Math.max(1, task.cpus.intdiv(2))
+    def sort_cpus = Math.max(1, task.cpus - merge_cpus)
+    def merge = "sambamba merge --nthreads=$merge_cpus"
+    def sort = "sambamba sort --nthreads=$sort_cpus --tmpdir . -o ${meta.id}.bam"
+    def inputs = bam.join(' ')
+    def commands = task.cpus == 1
+        ? "$merge merged.tmp.bam $inputs\n$sort merged.tmp.bam\nrm merged.tmp.bam"
+        : "$merge /dev/stdout $inputs | $sort /dev/stdin"
     """
-    sambamba merge \\
-    --nthreads=4 /dev/stdout ${bam.join(' ')} | \\
-    sambamba sort --tmpdir . -o ${meta.id}.bam /dev/stdin
+    $commands
     """
 
     stub:
     """
-    echo -e "sambamba merge \\
-    --nthreads=4 /dev/stdout ${bam.join(' ')} | \\
-    sambamba sort --tmpdir . -o ${meta.id}.bam /dev/stdin"
     touch ${meta.id}.bam
     """
 }

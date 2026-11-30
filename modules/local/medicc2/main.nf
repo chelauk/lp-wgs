@@ -6,7 +6,7 @@ process MEDICC2 {
     conda     "${moduleDir}/environment.yml"
     container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
         'https://depot.galaxyproject.org/singularity/medicc2:1.0.2--py38hcbe9525_0' :
-        'biocontainers/medicc2:1.1.2--py39h0dd7abe_0' }"
+        'quay.io/biocontainers/medicc2:1.1.2--py39h0dd7abe_0' }"
 
     input:
     tuple val(patient), path(tsv)
@@ -39,7 +39,7 @@ process MEDICC2 {
     --chromosomes-bed $medicc_arms \\
     --regions-bed $medicc_genes \\
     --plot ${plot_style} \\
-    --n-cores 4 \\
+    --n-cores ${task.cpus} \\
     --total-copy-numbers \\
     --input-allele-columns Copies \\
     --normal-name Diploid \\
