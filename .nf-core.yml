@@ -34,3 +34,5 @@ lint:
   - .github/ISSUE_TEMPLATE/bug_report.yml  
   readme:  
   - nextflow_badge
+  # Keep the published chelauk/lp-wgs name and existing Nextflow launch commands.
+  pipeline_name_conventions: false
