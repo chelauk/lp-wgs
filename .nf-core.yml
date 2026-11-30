@@ -4,7 +4,7 @@ template:
   org: chelauk
   name: lp-wgs
   description: "An open-source shallow whole genome sequence analysis"
-  author: "Chela James George Cresswell"
+  author: "Chela James, George Cresswell"
   version: "1.0.0"
 lint:  
   nextflow_config:  

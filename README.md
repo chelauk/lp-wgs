@@ -154,7 +154,7 @@ See [docs/output.md](docs/output.md) for details.
 
 ## Credits
 
-lp-wgs was originally written by Chela James George Cresswell.
+lp-wgs was originally written by Chela James and George Cresswell.
 
 ## Contributions and Support
 
