@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: CALLING_PREP
+description: "Prepare indexed BAMs and HMMcopy WIG files for copy number calling."
+keywords:
+  - bam
+  - copy-number
+  - hmmcopy
+components:
+  - hmmcopy/gccounter
+  - hmmcopy/readcounter
+  - samtools/view
+input:
+  - ch_input_sample:
+      type: channel
+      description: "Sample metadata, BAM, and BAM index supplied for calling-only runs."
+  - ch_mapped_bam:
+      type: channel
+      description: "Sample metadata, BAM, and BAM index from the mapping and QC path."
+  - fasta:
+      type: channel
+      description: "Reference metadata and FASTA."
+  - gc_wig:
+      type: channel
+      description: "Precomputed GC-content WIG, used when call_gc is disabled."
+  - step:
+      type: string
+      description: "Pipeline entry point, mapping or calling."
+  - tech:
+      type: string
+      description: "Sequencing technology, illumina or nanopore."
+  - filter_bam:
+      type: boolean
+      description: "Enable fragment-length filtering for BAM inputs in calling mode."
+  - filter_bam_min:
+      type: integer
+      description: "Lower fragment-length threshold in bases."
+  - filter_bam_max:
+      type: integer
+      description: "Upper fragment-length threshold in bases."
+  - call_gc:
+      type: boolean
+      description: "Generate a GC-content WIG from the reference FASTA."
+output:
+  - analysis_input:
+      type: channel
+      description: "Tuples of sample metadata, BAM, and BAM index after optional filtering."
+  - gc_wig:
+      type: channel
+      description: "Supplied or generated GC-content WIG."
+  - readcounter_wig:
+      type: channel
+      description: "Sample metadata and the HMMcopy read-count WIG."
+authors:
+  - "@chelauk"
+maintainers:
+  - "@chelauk"

@@ -7,8 +7,8 @@ workflow SAMPLESHEET_TO_CHANNEL {
     library  
     fasta  
   
-    emit:  
-    ch_from_samplesheet  
+    main:
+    samples = ch_from_samplesheet
         .map { entry ->  
             def (meta, fastq_1, fastq_2, bam, bai, rds) = entry  
   
@@ -53,7 +53,10 @@ workflow SAMPLESHEET_TO_CHANNEL {
             } else {  
                 error "Unknown step '${step}'"  
             }  
-        }  
+        }
+
+    emit:
+    samples
 }
 
 /*

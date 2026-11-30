@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: MAPPING
+description: "Trim paired reads, align them with BWA, then merge, index, and optionally filter sample BAMs."
+keywords:
+  - mapping
+  - bwa
+  - bam
+components:
+  - qc_trim
+  - bwa/mem
+  - merge_lanes
+  - samtools/view
+input:
+  - ch_input_sample:
+      type: channel
+      description: "Tuples of lane metadata and paired FASTQ files."
+  - bwa:
+      type: channel
+      description: "Reference metadata and BWA index."
+  - fasta:
+      type: channel
+      description: "Reference metadata and FASTA."
+  - sort:
+      type: boolean
+      description: "Request coordinate sorting from the alignment module."
+  - fastp_adapter_fasta:
+      type: string
+      description: "Optional path to a FASTA containing adapter sequences."
+  - filter_bam:
+      type: boolean
+      description: "Enable fragment-length filtering after lane merging."
+  - filter_bam_min:
+      type: integer
+      description: "Lower fragment-length threshold in bases."
+  - filter_bam_max:
+      type: integer
+      description: "Upper fragment-length threshold in bases."
+  - filter_status:
+      type: string
+      description: "Fragment-filter status label for mapped samples."
+output:
+  - bam:
+      type: channel
+      description: "Tuples of sample metadata, aligned BAM, and BAM index after optional filtering."
+  - multiqc_files:
+      type: channel
+      description: "FastQC ZIP and fastp JSON files for MultiQC."
+authors:
+  - "@chelauk"
+maintainers:
+  - "@chelauk"

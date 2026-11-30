@@ -1,0 +1,31 @@
+name: Bug report
+description: Report a problem with the lp-wgs pipeline
+labels: bug
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the result you observed and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include the Nextflow command, selected profiles, and relevant parameters. Remove credentials, patient identifiers, and private paths.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Pipeline and Nextflow versions
+      placeholder: lp-wgs v1.0.0, Nextflow 26.04.6
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log output
+      description: Share the relevant lines from the console output or .nextflow.log. Remove sensitive information before posting.
+      render: text

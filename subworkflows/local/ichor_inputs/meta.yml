@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: ICHOR_INPUTS
+description: "Pair tumour read-count WIG files with patient-matched normal WIG files for ichorCNA."
+keywords:
+  - ichorcna
+  - tumour
+  - normal
+components: []
+input:
+  - wigs:
+      type: channel
+      description: "Tuples of sample metadata and read-count WIG. Status 0 identifies a normal sample."
+output:
+  - out:
+      type: channel
+      description: "Tuples of tumour metadata, tumour WIG, and the matched normal WIG or an empty list. At most one normal is allowed per patient."
+authors:
+  - "@chelauk"
+maintainers:
+  - "@chelauk"

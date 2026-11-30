@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: QC_TRIM
+description: "Run FastQC on raw paired FASTQs and trim reads with fastp."
+keywords:
+  - fastq
+  - qc
+  - trimming
+components:
+  - fastqc
+  - fastp
+input:
+  - ch_reads:
+      type: channel
+      description: "Tuples of lane metadata, read 1 FASTQ, and read 2 FASTQ."
+  - fastp_adapter_fasta:
+      type: string
+      description: "Optional path to a FASTA containing adapter sequences."
+output:
+  - reads:
+      type: channel
+      description: "Tuples of lane metadata and the trimmed FASTQ pair."
+  - multiqc_files:
+      type: channel
+      description: "FastQC ZIP and fastp JSON files for MultiQC."
+authors:
+  - "@chelauk"
+maintainers:
+  - "@chelauk"

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: SAMPLESHEET_TO_CHANNEL
+description: "Convert samplesheet rows into sample tuples and add read-group metadata for mapping."
+keywords:
+  - samplesheet
+  - fastq
+  - bam
+components: []
+input:
+  - ch_from_samplesheet:
+      type: channel
+      description: "Rows containing sample metadata and optional FASTQ, BAM, BAM index, and RDS fields."
+  - seq_center:
+      type: string
+      description: "Sequencing centre for the read group."
+  - seq_platform:
+      type: string
+      description: "Sequencing platform for the read group."
+  - step:
+      type: string
+      description: "Pipeline entry point, mapping or calling."
+  - library:
+      type: string
+      description: "Library label for the read group."
+  - fasta:
+      type: string
+      description: "Reference FASTA path recorded in the read group."
+output:
+  - out:
+      type: channel
+      description: "Tuples of sample metadata and two FASTQs for mapping, or sample metadata, BAM, and BAM index for calling."
+authors:
+  - "@chelauk"
+maintainers:
+  - "@chelauk"

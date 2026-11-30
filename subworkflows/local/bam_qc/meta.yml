@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: BAM_QC
+description: "Mark duplicates and collect alignment, insert size, and coverage metrics."
+keywords:
+  - bam
+  - qc
+  - coverage
+components:
+  - picard/markduplicates
+  - picard/collectalignmentsummarymetrics
+  - picard/collectinsertsizemetrics
+  - mosdepth
+input:
+  - ch_mapped_bam:
+      type: channel
+      description: "Tuples of sample metadata, aligned BAM, and BAM index."
+  - fasta:
+      type: channel
+      description: "Reference metadata and FASTA."
+  - fasta_fai:
+      type: channel
+      description: "Reference metadata and FASTA index."
+  - chr_bed:
+      type: channel
+      description: "BED intervals for regional coverage."
+  - filter_status:
+      type: string
+      description: "Fragment-filter status for coverage reports."
+output:
+  - dups_marked:
+      type: channel
+      description: "Tuples of sample metadata, duplicate-marked BAM, and BAM index."
+  - multiqc_files:
+      type: channel
+      description: "Picard and mosdepth reports for MultiQC."
+authors:
+  - "@chelauk"
+maintainers:
+  - "@chelauk"

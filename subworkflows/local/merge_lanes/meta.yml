@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: MERGE_LANES
+description: "Group aligned lane BAMs by sample, merge samples with multiple lanes, and index the resulting BAMs."
+keywords:
+  - bam
+  - lanes
+  - indexing
+components:
+  - sambamba/merge
+  - samtools/index
+input:
+  - ch_bam_bwa:
+      type: channel
+      description: "Tuples of lane metadata and aligned BAM."
+output:
+  - out:
+      type: channel
+      description: "Tuples of sample metadata, merged or single-lane BAM, and BAM index."
+authors:
+  - "@chelauk"
+maintainers:
+  - "@chelauk"

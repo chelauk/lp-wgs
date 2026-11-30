@@ -7,20 +7,6 @@ template:
   author: "Chela James George Cresswell"
   version: "1.0.0"
 lint:  
-  files_exist:  
-  - CODE_OF_CONDUCT.md  
-  - assets/nf-core-wgs_logo_light.png  
-  - docs/images/nf-core-wgs_logo_light.png  
-  - docs/images/nf-core-wgs_logo_dark.png  
-  - .github/ISSUE_TEMPLATE/config.yml  
-  - .github/workflows/awstest.yml  
-  - .github/workflows/awsfulltest.yml  
-  - .github/ISSUE_TEMPLATE/bug_report.yml  
-  - .github/workflows/branch.yml  
-  - .github/workflows/ci.yml  
-  - .github/workflows/linting_comment.yml  
-  - .github/workflows/linting.yml  
-  - conf/igenomes.config  
   nextflow_config:  
   - manifest.name  
   - manifest.homePage  
@@ -31,8 +17,20 @@ lint:
   multiqc_config:  
   - report_comment  
   files_unchanged:  
+  # Preserve local formatting rules and ignore generated Nextflow and nf-test files.
+  - .prettierrc.yml
+  - .prettierignore
+  - .gitignore
+  # Preserve the standalone repository's issue forms, PR guidance, and branch policy.
+  - .github/ISSUE_TEMPLATE/config.yml
   - .github/ISSUE_TEMPLATE/bug_report.yml  
+  - .github/PULL_REQUEST_TEMPLATE.md
+  - .github/workflows/branch.yml
+  # Use the logo filenames shipped by lp-wgs in completion email.
+  - assets/sendmail_template.txt
   readme:  
   - nextflow_badge
   # Keep the published chelauk/lp-wgs name and existing Nextflow launch commands.
   pipeline_name_conventions: false
+  # Supply site-specific scheduler and resource settings with Nextflow's -c option.
+  included_configs: false

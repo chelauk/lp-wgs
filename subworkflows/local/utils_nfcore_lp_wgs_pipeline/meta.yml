@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: PIPELINE_INITIALISATION
+description: "Initialize lp-wgs with parameter validation and samplesheet conversion, and handle completion reporting."
+keywords:
+  - pipeline
+  - validation
+  - reporting
+components:
+  - samplesheet_to_channel
+  - utils_nextflow_pipeline
+  - utils_nfschema_plugin
+  - utils_nfcore_pipeline
+  # nf-core lint checks imported function names individually.
+  - completionemail
+  - completionsummary
+  - getworkflowversion
+  - logcolours
+input:
+  - version:
+      type: boolean
+      description: "Print the pipeline version and exit."
+  - validate_params:
+      type: boolean
+      description: "Validate parameters against the pipeline schema."
+  - monochrome_logs:
+      type: boolean
+      description: "Disable coloured console output."
+  - help:
+      type: boolean
+      description: "Show pipeline help."
+  - help_full:
+      type: boolean
+      description: "Show full parameter help."
+  - show_hidden:
+      type: boolean
+      description: "Include hidden parameters in help."
+  - nextflow_cli_args:
+      type: list
+      description: "Positional arguments passed to Nextflow."
+  - outdir:
+      type: string
+      description: "Pipeline output directory used for initialization and completion."
+  - input:
+      type: string
+      description: "Input samplesheet path."
+  - seq_center:
+      type: string
+      description: "Sequencing centre for read-group metadata."
+  - seq_platform:
+      type: string
+      description: "Sequencing platform for read-group metadata."
+  - step:
+      type: string
+      description: "Pipeline entry point used to shape sample tuples."
+  - library:
+      type: string
+      description: "Library label for read-group metadata."
+  - fasta:
+      type: string
+      description: "Resolved reference FASTA path."
+  - email:
+      type: string
+      description: "Completion email address."
+  - email_on_fail:
+      type: string
+      description: "Failure-only email address."
+  - plaintext_email:
+      type: boolean
+      description: "Send completion email as plain text."
+  - hook_url:
+      type: string
+      description: "Optional completion notification webhook."
+  - multiqc_report:
+      type: channel
+      description: "MultiQC reports available for completion email attachments."
+output:
+  - out:
+      type: channel
+      description: "Sample tuples emitted by PIPELINE_INITIALISATION. PIPELINE_COMPLETION handles notifications and emits no channel."
+authors:
+  - "@chelauk"
+maintainers:
+  - "@chelauk"
